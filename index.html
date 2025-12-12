@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 9 ICT Skills | Masterclass</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        glass: "rgba(255, 255, 255, 0.05)",
+                        glassBorder: "rgba(255, 255, 255, 0.1)",
+                        neon: "#00f3ff",
+                        primary: "#6366f1",
+                        secondary: "#a855f7"
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #4f46e5; border-radius: 4px; }
+        
+        /* Glassmorphism Utilities */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Animation Classes for JS Observer */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(to right, #818cf8, #c084fc, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-purple-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+        <div class="absolute top-0 right-1/4 w-96 h-96 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-32 left-1/3 w-96 h-96 bg-pink-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-4000"></div>
+    </div>
+
+    <nav class="fixed top-0 w-full z-50 glass-card border-b-0 rounded-b-xl px-6 py-4 flex justify-between items-center max-w-7xl left-1/2 transform -translate-x-1/2 mt-0 md:mt-4">
+        <div class="text-2xl font-bold tracking-tighter text-white">ICT<span class="text-indigo-400">.Skills</span></div>
+        <div class="hidden md:flex space-x-8 text-sm font-medium text-gray-300">
+            <a href="#intro" class="hover:text-white transition">Intro</a>
+            <a href="#skills" class="hover:text-white transition">Skills</a>
+            <a href="#safety" class="hover:text-white transition">Safety</a>
+            <a href="#comm" class="hover:text-white transition">Communication</a>
+            <a href="#quiz" class="px-4 py-2 bg-indigo-600 rounded-full text-white hover:bg-indigo-500 transition">Take Quiz</a>
+        </div>
+    </nav>
+
+    <header class="min-h-screen flex flex-col justify-center items-center text-center px-4 relative">
+        <div class="reveal active">
+            <span class="text-indigo-400 tracking-widest text-sm font-semibold uppercase mb-4 block">Class 9 Information Technology</span>
+            <h1 class="text-5xl md:text-8xl font-extrabold mb-6 leading-tight">
+                Master the <br><span class="text-gradient">Digital World</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-10">
+                A comprehensive guide to ICT Skills, Digital Safety, and Professional Communication. Designed for the modern student.
+            </p>
+            <a href="#intro" class="group relative px-8 py-4 bg-white text-black font-bold rounded-full overflow-hidden inline-block">
+                <span class="relative z-10 group-hover:text-white transition duration-300">Start Learning</span>
+                <div class="absolute inset-0 bg-indigo-600 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></div>
+            </a>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 pb-20 space-y-32">
+
+        <section id="intro" class="reveal">
+            <div class="glass-card p-10 rounded-3xl">
+                <h2 class="text-3xl font-bold mb-6 text-indigo-400">01. Introduction to ICT</h2>
+                <div class="grid md:grid-cols-2 gap-10">
+                    <div>
+                        <p class="text-gray-300 leading-relaxed mb-4">
+                            <strong class="text-white">ICT (Information and Communication Technology)</strong> refers to all the tools and methods used to create, store, process, and communicate information.
+                        </p>
+                        <p class="text-gray-300 leading-relaxed">
+                            In modern life, ICT facilitates education (e-learning), healthcare (telemedicine), business (e-commerce), and daily communication (social media).
+                        </p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-white/5 p-4 rounded-xl border-l-4 border-indigo-500">
+                            <h3 class="font-bold text-white">Role of ICT</h3>
+                            <p class="text-sm text-gray-400">Agriculture, Retail, Beauty & Wellness, Banking, etc.</p>
+                        </div>
+                        <div class="bg-white/5 p-4 rounded-xl border-l-4 border-purple-500">
+                            <h3 class="font-bold text-white">ICT Tools</h3>
+                            <p class="text-sm text-gray-400">Mobile, Tabs, Radio, TV, Email, Internet.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="reveal">
+            <h2 class="text-4xl font-bold mb-10 text-center">Components of ICT</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass-card p-8 rounded-2xl hover:bg-white/5 transition duration-300">
+                    <div class="w-12 h-12 bg-blue-500/20 rounded-full flex items-center justify-center mb-4 text-blue-400 text-2xl">🖥️</div>
+                    <h3 class="text-xl font-bold mb-3">Hardware</h3>
+                    <p class="text-gray-400 text-sm">Physical parts of a computer system. <br>Ex: CPU, RAM, Monitor, Keyboard, Mouse.</p>
+                </div>
+                <div class="glass-card p-8 rounded-2xl hover:bg-white/5 transition duration-300">
+                    <div class="w-12 h-12 bg-purple-500/20 rounded-full flex items-center justify-center mb-4 text-purple-400 text-2xl">💾</div>
+                    <h3 class="text-xl font-bold mb-3">Software</h3>
+                    <p class="text-gray-400 text-sm">Instructions that tell hardware what to do.<br>Ex: Windows (System), MS Word (Application).</p>
+                </div>
+                <div class="glass-card p-8 rounded-2xl hover:bg-white/5 transition duration-300">
+                    <div class="w-12 h-12 bg-green-500/20 rounded-full flex items-center justify-center mb-4 text-green-400 text-2xl">📡</div>
+                    <h3 class="text-xl font-bold mb-3">Communication</h3>
+                    <p class="text-gray-400 text-sm">Technologies used to transmit data.<br>Ex: Internet, Wi-Fi, Bluetooth, Satellites.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="reveal">
+            <h2 class="text-3xl font-bold mb-8 text-indigo-400">03. Basic ICT Skills</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass-card p-6 rounded-2xl">
+                    <h3 class="text-xl font-bold text-white mb-4">⌨️ Typing & Shortcuts</h3>
+                    <ul class="space-y-2 text-gray-300 text-sm">
+                        <li class="flex justify-between border-b border-gray-700 pb-2"><span>Copy</span> <span class="font-mono text-indigo-300">Ctrl + C</span></li>
+                        <li class="flex justify-between border-b border-gray-700 pb-2"><span>Paste</span> <span class="font-mono text-indigo-300">Ctrl + V</span></li>
+                        <li class="flex justify-between border-b border-gray-700 pb-2"><span>Cut</span> <span class="font-mono text-indigo-300">Ctrl + X</span></li>
+                        <li class="flex justify-between border-b border-gray-700 pb-2"><span>Undo</span> <span class="font-mono text-indigo-300">Ctrl + Z</span></li>
+                        <li class="flex justify-between"><span>Switch Window</span> <span class="font-mono text-indigo-300">Alt + Tab</span></li>
+                    </ul>
+                </div>
+                <div class="glass-card p-6 rounded-2xl">
+                    <h3 class="text-xl font-bold text-white mb-4">📄 Office Tools</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <span class="block font-bold text-blue-400">Word Processor</span>
+                            <span class="text-xs text-gray-400">Creating documents, formatting text (Bold/Italic/Underline).</span>
+                        </div>
+                        <div>
+                            <span class="block font-bold text-green-400">Spreadsheet</span>
+                            <span class="text-xs text-gray-400">Organizing data in rows/columns, basic formulas (=SUM).</span>
+                        </div>
+                        <div>
+                            <span class="block font-bold text-orange-400">Presentation</span>
+                            <span class="text-xs text-gray-400">Slides, animations, transitions for visual communication.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="safety" class="reveal">
+            <div class="bg-gradient-to-r from-red-900/40 to-indigo-900/40 border border-white/10 rounded-3xl p-10">
+                <h2 class="text-3xl font-bold mb-6">04. Digital Citizenship & Safety</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-black/40 p-5 rounded-xl">
+                        <h4 class="font-bold text-red-400 mb-2">Cyber Safety</h4>
+                        <p class="text-xs text-gray-300">Using antivirus, firewalls, and keeping software updated to prevent attacks.</p>
+                    </div>
+                    <div class="bg-black/40 p-5 rounded-xl">
+                        <h4 class="font-bold text-red-400 mb-2">Netiquette</h4>
+                        <p class="text-xs text-gray-300">Respect others online. No spamming, using all caps (shouting), or abusive language.</p>
+                    </div>
+                    <div class="bg-black/40 p-5 rounded-xl">
+                        <h4 class="font-bold text-red-400 mb-2">Digital Footprint</h4>
+                        <p class="text-xs text-gray-300">The trail of data you leave online. Think before you post; it stays forever.</p>
+                    </div>
+                    <div class="bg-black/40 p-5 rounded-xl">
+                        <h4 class="font-bold text-red-400 mb-2">E-Waste</h4>
+                        <p class="text-xs text-gray-300">Proper disposal of electronic goods to prevent environmental harm.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="comm" class="reveal">
+            <h2 class="text-3xl font-bold mb-8 text-indigo-400">05. Communication Skills</h2>
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="space-y-6">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-10 h-10 bg-indigo-600 rounded-full flex-shrink-0 flex items-center justify-center font-bold">@</div>
+                        <div>
+                            <h4 class="font-bold text-lg">Email Writing</h4>
+                            <p class="text-sm text-gray-400">Subject line must be clear. Salutation (Dear Sir/Ma'am). Body concise. Closing (Regards).</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="w-10 h-10 bg-indigo-600 rounded-full flex-shrink-0 flex items-center justify-center font-bold">📞</div>
+                        <div>
+                            <h4 class="font-bold text-lg">Telephone Etiquette</h4>
+                            <p class="text-sm text-gray-400">Speak clearly, listen actively, do not interrupt, maintain a polite tone.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card p-6 rounded-xl border border-indigo-500/30">
+                    <h3 class="text-xl font-bold mb-4">The 7 Cs of Communication</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white/10 rounded-full text-xs">Clear</span>
+                        <span class="px-3 py-1 bg-white/10 rounded-full text-xs">Concise</span>
+                        <span class="px-3 py-1 bg-white/10 rounded-full text-xs">Concrete</span>
+                        <span class="px-3 py-1 bg-white/10 rounded-full text-xs">Correct</span>
+                        <span class="px-3 py-1 bg-white/10 rounded-full text-xs">Coherent</span>
+                        <span class="px-3 py-1 bg-white/10 rounded-full text-xs">Complete</span>
+                        <span class="px-3 py-1 bg-white/10 rounded-full text-xs">Courteous</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="reveal">
+            <div class="glass-card rounded-2xl p-8 text-center border-t-4 border-indigo-500">
+                <h2 class="text-2xl font-bold mb-4">Quick Summary</h2>
+                <p class="text-gray-300 max-w-3xl mx-auto">
+                    ICT integrates hardware and software to manage information. Mastering typing, basic office tools, and internet usage is essential. Digital safety protects your identity, while proper communication etiquette ensures professional success.
+                </p>
+            </div>
+        </section>
+
+        <section id="quiz" class="reveal pt-10">
+            <h2 class="text-4xl font-bold text-center mb-10 text-gradient">Test Your Knowledge</h2>
+            
+            <div id="quiz-container" class="glass-card max-w-2xl mx-auto rounded-3xl p-8 min-h-[400px] flex flex-col justify-center relative overflow-hidden">
+                
+                <div id="start-screen" class="text-center">
+                    <h3 class="text-2xl font-bold mb-4">Class 9 ICT Quiz</h3>
+                    <p class="text-gray-400 mb-8">10 Questions | Multiple Choice</p>
+                    <button onclick="startQuiz()" class="px-8 py-3 bg-indigo-600 hover:bg-indigo-500 rounded-full font-bold transition">Start Quiz</button>
+                </div>
+
+                <div id="quiz-screen" class="hidden">
+                    <div class="flex justify-between items-center mb-6 text-sm text-gray-400">
+                        <span id="question-count">Question 1/10</span>
+                        <span id="score-display">Score: 0</span>
+                    </div>
+                    <h3 id="question-text" class="text-xl font-bold mb-6 h-20">Question text goes here?</h3>
+                    <div id="options-container" class="space-y-3">
+                        </div>
+                    <button id="next-btn" onclick="nextQuestion()" class="mt-6 w-full py-3 bg-white/10 hover:bg-white/20 rounded-xl font-bold hidden">Next Question</button>
+                </div>
+
+                <div id="result-screen" class="hidden text-center">
+                    <h3 class="text-3xl font-bold mb-2">Quiz Completed!</h3>
+                    <p class="text-gray-400 mb-6">You scored</p>
+                    <div class="text-6xl font-bold text-indigo-400 mb-8"><span id="final-score">0</span>/10</div>
+                    <button onclick="restartQuiz()" class="px-8 py-3 bg-indigo-600 hover:bg-indigo-500 rounded-full font-bold transition">Retake Quiz</button>
+                </div>
+            </div>
+        </section>
+        <section class="reveal">
+            <h2 class="text-3xl font-bold mb-8 text-center mt-20">Chapter Q&A</h2>
+            
+            <div class="space-y-4 max-w-3xl mx-auto">
+                <details class="glass-card rounded-xl group">
+                    <summary class="p-4 cursor-pointer font-bold list-none flex justify-between items-center">
+                        Q1: Define ICT.
+                        <span class="transition group-open:rotate-180">▼</span>
+                    </summary>
+                    <div class="p-4 pt-0 text-gray-300 text-sm border-t border-white/5 mt-2">
+                        ICT stands for Information and Communication Technology. It covers all technical means used to handle information and aid communication, including computer hardware and network hardware.
+                    </div>
+                </details>
+
+                <details class="glass-card rounded-xl group">
+                    <summary class="p-4 cursor-pointer font-bold list-none flex justify-between items-center">
+                        Q2: True/False - RAM is a permanent storage memory.
+                        <span class="transition group-open:rotate-180">▼</span>
+                    </summary>
+                    <div class="p-4 pt-0 text-gray-300 text-sm border-t border-white/5 mt-2">
+                        <span class="text-red-400 font-bold">False.</span> RAM (Random Access Memory) is volatile memory, meaning data is lost when power is turned off.
+                    </div>
+                </details>
+
+                <details class="glass-card rounded-xl group">
+                    <summary class="p-4 cursor-pointer font-bold list-none flex justify-between items-center">
+                        Q3: Fill in the blanks.
+                        <span class="transition group-open:rotate-180">▼</span>
+                    </summary>
+                    <div class="p-4 pt-0 text-gray-300 text-sm border-t border-white/5 mt-2">
+                        1. The shortcut key to Paste is <strong class="text-indigo-400">Ctrl + V</strong>.<br>
+                        2. <strong class="text-indigo-400">Phishing</strong> is an attempt to acquire sensitive information like passwords.
+                    </div>
+                </details>
+
+                <details class="glass-card rounded-xl group">
+                    <summary class="p-4 cursor-pointer font-bold list-none flex justify-between items-center">
+                        Q4: Explain the importance of Email Etiquette.
+                        <span class="transition group-open:rotate-180">▼</span>
+                    </summary>
+                    <div class="p-4 pt-0 text-gray-300 text-sm border-t border-white/5 mt-2">
+                        Email etiquette is crucial for professional communication. It ensures clarity and avoids misunderstandings. Key points include:
+                        <ul class="list-disc pl-5 mt-2">
+                            <li>Using a clear Subject line.</li>
+                            <li>Addressing the recipient professionally.</li>
+                            <li>Keeping the message concise.</li>
+                            <li>Checking for spelling errors before sending.</li>
+                        </ul>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-10 border-t border-white/10 text-gray-500 text-sm">
+        <p>Created for Class 9 IT Students</p>
+    </footer>
+
+    <script>
+        // 1. SCROLL ANIMATION LOGIC (Intersection Observer)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        // 2. QUIZ DATA & LOGIC
+        const quizData = [
+            {
+                question: "What does ICT stand for?",
+                options: ["Internet & Computer Tech", "Information & Communication Tech", "Internal Comm Tools", "Info Control Tech"],
+                answer: 1
+            },
+            {
+                question: "Which of these is an Output device?",
+                options: ["Keyboard", "Mouse", "Monitor", "Scanner"],
+                answer: 2
+            },
+            {
+                question: "Which shortcut key is used to Undo?",
+                options: ["Ctrl + C", "Ctrl + V", "Ctrl + Z", "Ctrl + X"],
+                answer: 2
+            },
+            {
+                question: "RAM is an example of:",
+                options: ["Hardware", "Software", "Malware", "Freeware"],
+                answer: 0
+            },
+            {
+                question: "Unsolicited or junk emails are called:",
+                options: ["Spam", "Virus", "Phishing", "Inbox"],
+                answer: 0
+            },
+            {
+                question: "Which application is best for calculations?",
+                options: ["Word Processor", "Spreadsheet", "Presentation", "Database"],
+                answer: 1
+            },
+            {
+                question: "What is the full form of CPU?",
+                options: ["Central Process Unit", "Central Processing Unit", "Control Power Unit", "Central Power Unit"],
+                answer: 1
+            },
+            {
+                question: "Physical parts of a computer are called:",
+                options: ["Software", "Shareware", "Hardware", "Firmware"],
+                answer: 2
+            },
+            {
+                question: "Which key is used to maximize a window?",
+                options: ["F5", "F11", "Esc", "Tab"],
+                answer: 1
+            },
+            {
+                question: "Leaving comments on social media creates a:",
+                options: ["Digital Footprint", "Digital Handprint", "Cyber Attack", "Virus"],
+                answer: 0
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const nextBtn = document.getElementById('next-btn');
+        const qCount = document.getElementById('question-count');
+        const scoreDisplay = document.getElementById('score-display');
+        const finalScore = document.getElementById('final-score');
+
+        function startQuiz() {
+            startScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const data = quizData[currentQuestion];
+            questionText.innerText = data.question;
+            qCount.innerText = `Question ${currentQuestion + 1}/${quizData.length}`;
+            optionsContainer.innerHTML = "";
+            nextBtn.classList.add('hidden');
+
+            data.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.innerText = opt;
+                btn.className = "w-full text-left p-4 rounded-xl border border-white/10 hover:bg-white/10 transition bg-black/20";
+                btn.onclick = () => selectOption(index, btn);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectOption(selectedIndex, btn) {
+            const correctIndex = quizData[currentQuestion].answer;
+            const buttons = optionsContainer.querySelectorAll('button');
+            
+            // Disable all buttons
+            buttons.forEach(b => b.disabled = true);
+
+            if(selectedIndex === correctIndex) {
+                btn.classList.add('bg-green-500/50', 'border-green-500');
+                score++;
+            } else {
+                btn.classList.add('bg-red-500/50', 'border-red-500');
+                // Highlight correct one
+                buttons[correctIndex].classList.add('bg-green-500/50', 'border-green-500');
+            }
+            
+            scoreDisplay.innerText = `Score: ${score}`;
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if(currentQuestion < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+            finalScore.innerText = score;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            scoreDisplay.innerText = "Score: 0";
+            resultScreen.classList.add('hidden');
+            startScreen.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
